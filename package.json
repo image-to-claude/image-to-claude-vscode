@@ -1,0 +1,83 @@
+{
+  "name": "image-to-claude",
+  "displayName": "Image to Claude",
+  "description": "Paste clipboard images directly into Claude Code — saves to .claude/screenshots/ and sends the path to your terminal.",
+  "version": "1.6.0",
+  "publisher": "image-to-claude",
+  "icon": "icon.png",
+  "author": {
+    "name": "Seif AMARA",
+    "url": "https://www.founder.tn/seif_amara"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "keywords": ["claude", "ai", "image", "paste", "screenshot", "clipboard"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/image-to-claude/image-to-claude-vscode"
+  },
+  "license": "MIT",
+  "funding": {
+    "type": "individual",
+    "url": "https://www.founder.tn/seif_amara"
+  },
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "image-to-claude.pasteImage",
+        "title": "Paste Image to Claude",
+        "category": "Claude"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "image-to-claude.pasteImage",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v"
+      }
+    ],
+    "configuration": {
+      "title": "Image to Claude",
+      "properties": {
+        "imageToClaude.saveFolder": {
+          "type": "string",
+          "default": ".claude/screenshots",
+          "description": "Folder (relative to workspace root) where pasted images are saved."
+        },
+        "imageToClaude.insertMethod": {
+          "type": "string",
+          "enum": ["auto", "terminal", "inject", "clipboard"],
+          "default": "auto",
+          "enumDescriptions": [
+            "Auto-detect: use terminal if Claude Code terminal is open, otherwise inject into panel",
+            "Send file path to the Claude Code terminal (Claude CLI users)",
+            "Restore image to clipboard and Ctrl+V into the Claude Code panel (panel users)",
+            "Copy file path to clipboard only"
+          ],
+          "description": "How to deliver the image to Claude Code."
+        },
+        "imageToClaude.filenamePrefix": {
+          "type": "string",
+          "default": "screenshot",
+          "description": "Prefix for saved image filenames (e.g. 'screenshot' → 'screenshot_2026-07-03_143012.png')."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.22.0"
+  }
+}
